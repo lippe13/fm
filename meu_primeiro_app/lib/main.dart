@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:meu_primeiro_app/segunda_tela.dart';
+import 'package:meu_primeiro_app/TelaListar.dart';
+import 'package:meu_primeiro_app/TelaRemover.dart';
+import 'package:meu_primeiro_app/TelaAdicionar.dart';
+
 void main() {
   runApp(MeuApp());
 }
@@ -31,21 +34,14 @@ class MinhaPrimeiraTela extends StatefulWidget {
 }
 
 class Filme {
-
   String titulo;
   int ano;
   String diretor;
 
-  Filme({
-    required this.titulo,
-    required this.ano,
-    required this.diretor,
-  });
-
+  Filme({required this.titulo, required this.ano, required this.diretor});
 }
 
 class _MinhaPrimeiraTelaState extends State<MinhaPrimeiraTela> {
-
   final List<Filme> filmes = [
     Filme(titulo: 'The Conjuring 4', ano: 2025, diretor: 'James Wan'),
     Filme(titulo: 'Avengers: End Game', ano: 2019, diretor: 'Russo Brothers'),
@@ -54,51 +50,60 @@ class _MinhaPrimeiraTelaState extends State<MinhaPrimeiraTela> {
 
   @override
   Widget build(BuildContext context) {
-        return Scaffold(
-          // 1. A barra do topo do aplicativo
-          appBar: AppBar(
-            title: Text('Felipe Davila Mendes - Movie List'),
+    return Scaffold(
+      // 1. A barra do topo do aplicativo
+      appBar: AppBar(
+        title: Text('Felipe Davila Mendes - Movie Center'),
 
-            actions: [
-              
-            ],
-            backgroundColor: Colors.green, // Cor de fundo da barra
-          ),
-
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Text(
-              'Movie List',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: filmes.length,
-              itemBuilder: (context, index) {
-                final nomes = filmes[index].titulo;
-                return ListTile(
-                  leading: Icon(Icons.movie),
-                  title: Text(nomes),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => SegundaTela(filme: filmes[index]), // Passando o filme!
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-          ),
-        ],
+        actions: [],
+        backgroundColor: Colors.green, // Cor de fundo da barra
       ),
 
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ElevatedButton(
+              onPressed: () async {
+                final novoFilme = await Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => TelaAdicionar()),
+                );
+                if (novoFilme != null && novoFilme is Filme) {
+                  setState(() {
+                    filmes.add(novoFilme);
+                  });
+                }
+              },
+              child: Text('Add Movie'),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => TelaListar(filmes: filmes),
+                  ),
+                );
+              },
+              child: Text('List Movies'),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => TelaRemover(filmes: filmes),
+                  ),
+                );
+              },
+              child: Text('Remover Filme'),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
-
-
