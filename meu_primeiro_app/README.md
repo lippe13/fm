@@ -6,4 +6,4 @@ My first Flutter app!! (after some initial tests)
 
 A simple program where the home screen displays a list of movie titles. When clicking on a movie, a new screen opens showing its details (name, director, and release year).
 
-### By Felipe Davila Mendes ###a
+### By Felipe Davila Mendes
