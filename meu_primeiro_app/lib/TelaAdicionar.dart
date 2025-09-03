@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'main.dart';
+import 'Filme.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'movie_cubit.dart';
 
 class TelaAdicionar extends StatefulWidget {
   const TelaAdicionar({super.key});
@@ -40,6 +42,8 @@ class _TelaAdicionarState extends State<TelaAdicionar> {
 
     // Cria o filme e retorna para a tela anterior
     final novoFilme = Filme(titulo: titulo, ano: ano, diretor: diretor);
+    //Cubit adiciona o filme
+    context.read<MovieCubit>().addMovie(novoFilme);
     Navigator.pop(context, novoFilme);
   }
 
@@ -68,10 +72,7 @@ class _TelaAdicionarState extends State<TelaAdicionar> {
               decoration: InputDecoration(labelText: 'Diretor'),
             ),
             SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: adicionarFilme,
-              child: Text('Add Movie'),
-            ),
+            ElevatedButton(onPressed: adicionarFilme, child: Text('Add Movie')),
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () => Navigator.pop(context),
