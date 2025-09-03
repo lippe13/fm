@@ -1,0 +1,41 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'movie_state.dart';
+import '../movie.dart';
+
+class MovieCubit extends Cubit<MovieState> {
+  // Initial state with some movies
+  MovieCubit()
+    : super(
+        MovieState(
+          movies: [
+            Movie(title: 'The Conjuring 4', year: 2025, director: 'James Wan'),
+            Movie(
+              title: 'Avengers: End Game',
+              year: 2019,
+              director: 'Russo Brothers',
+            ),
+            Movie(
+              title: 'Interstellar',
+              year: 2014,
+              director: 'Christopher Nolan',
+            ),
+          ],
+        ),
+      );
+
+  // Function to add a new movie
+  void addMovie(String title, int year, String director) {
+    final newMovie = Movie(title: title, year: year, director: director);
+    final updatedList = List<Movie>.from(state.movies)..add(newMovie);
+    emit(state.copyWith(movies: updatedList));
+  }
+
+  // Function to remove a movie
+  void removeMovie(Movie movieToRemove) {
+    final updatedList = List<Movie>.from(state.movies)..remove(movieToRemove);
+
+    emit(state.copyWith(movies: updatedList));
+  }
+
+  
+}

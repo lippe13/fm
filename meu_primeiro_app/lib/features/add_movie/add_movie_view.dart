@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'movie.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'movie_cubit.dart';
+import '../main_screen/movie_cubit.dart';
 
 class AddMovieView extends StatefulWidget {
   const AddMovieView({super.key});
@@ -16,44 +15,28 @@ class _AddMovieState extends State<AddMovieView> {
   final TextEditingController yearController = TextEditingController();
   final TextEditingController directorController = TextEditingController();
 
-  // Function to add a movie
-  void AddMovie() {
-    final title = titleController.text;
-    final year = int.tryParse(yearController.text);
-    final director = directorController.text;
+  // Button Function to add a movie
+  void onAddButtonPressed() {
+    final titulo = titleController.text;
+    final ano = int.tryParse(yearController.text);
+    final diretor = directorController.text;
 
-    if (title.isEmpty || year == null || director.isEmpty) {
-      // Exception if any field is empty or year is invalid
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text('Error'),
-          content: Text('You need to pass all the information!'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text('OK'),
-            ),
-          ],
-        ),
-      );
+    // Validation
+    if (titulo.isEmpty || ano == null || diretor.isEmpty) {
       return;
     }
 
-    // Creates a new movie and returns it to the previous screen
-    final newMovie = Movie(title: title, year: year, director: director);
-    //Cubit add the movie
-    context.read<MovieCubit>().addMovie(newMovie);
-    Navigator.pop(context, newMovie);
+    // Call Cubit to add the movie
+    context.read<MovieCubit>().addMovie(titulo, ano, diretor);
+
+    // Close the screen
+    Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Add Movie'),
-        backgroundColor: Colors.green,
-      ),
+      appBar: AppBar(title: Text('Add Movie'), backgroundColor: Colors.green),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -72,7 +55,7 @@ class _AddMovieState extends State<AddMovieView> {
               decoration: InputDecoration(labelText: 'Diretor'),
             ),
             SizedBox(height: 20),
-            ElevatedButton(onPressed: AddMovie, child: Text('Add Movie')),
+            ElevatedButton(onPressed: onAddButtonPressed, child: Text('Add Movie')),
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () => Navigator.pop(context),

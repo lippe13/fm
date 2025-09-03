@@ -7,6 +7,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:meu_primeiro_app/app/app.dart';
 
 import 'package:meu_primeiro_app/main.dart';
 

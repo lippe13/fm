@@ -1,4 +1,4 @@
-import 'movie.dart';
+import '../movie.dart';
 import 'package:equatable/equatable.dart';
 
 class MovieState extends Equatable {
@@ -10,4 +10,10 @@ class MovieState extends Equatable {
 
   @override
   List<Object> get props => [movies];
+
+  MovieState copyWith({
+    List<Movie>? movies, // Uses the movie list --> Copy the original to run away from bugs
+  }) {
+    return MovieState(movies: movies ?? this.movies);
+  }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:meu_primeiro_app/movie_state.dart';
-import 'movie_cubit.dart';
+import 'package:meu_primeiro_app/features/main_screen/movie_state.dart';
+import '../main_screen/movie_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder;
 
 class ListMoviesView extends StatelessWidget {
