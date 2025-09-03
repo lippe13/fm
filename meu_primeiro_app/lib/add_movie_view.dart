@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
-import 'Filme.dart';
+import 'movie.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'movie_cubit.dart';
 
-class TelaAdicionar extends StatefulWidget {
-  const TelaAdicionar({super.key});
+class AddMovieView extends StatefulWidget {
+  const AddMovieView({super.key});
 
   @override
-  State<TelaAdicionar> createState() => _TelaAdicionarState();
+  State<AddMovieView> createState() => _AddMovieState();
 }
 
-class _TelaAdicionarState extends State<TelaAdicionar> {
-  // Controladores para os campos de texto
-  final TextEditingController tituloController = TextEditingController();
-  final TextEditingController anoController = TextEditingController();
-  final TextEditingController diretorController = TextEditingController();
+class _AddMovieState extends State<AddMovieView> {
+  // Controllers to capture user input
+  final TextEditingController titleController = TextEditingController();
+  final TextEditingController yearController = TextEditingController();
+  final TextEditingController directorController = TextEditingController();
 
-  // Função para validar e criar o filme
-  void adicionarFilme() {
-    final titulo = tituloController.text;
-    final ano = int.tryParse(anoController.text);
-    final diretor = diretorController.text;
+  // Function to add a movie
+  void AddMovie() {
+    final title = titleController.text;
+    final year = int.tryParse(yearController.text);
+    final director = directorController.text;
 
-    if (titulo.isEmpty || ano == null || diretor.isEmpty) {
-      // Mostra um alerta se algum campo estiver inválido
+    if (title.isEmpty || year == null || director.isEmpty) {
+      // Exception if any field is empty or year is invalid
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
@@ -40,18 +40,18 @@ class _TelaAdicionarState extends State<TelaAdicionar> {
       return;
     }
 
-    // Cria o filme e retorna para a tela anterior
-    final novoFilme = Filme(titulo: titulo, ano: ano, diretor: diretor);
-    //Cubit adiciona o filme
-    context.read<MovieCubit>().addMovie(novoFilme);
-    Navigator.pop(context, novoFilme);
+    // Creates a new movie and returns it to the previous screen
+    final newMovie = Movie(title: title, year: year, director: director);
+    //Cubit add the movie
+    context.read<MovieCubit>().addMovie(newMovie);
+    Navigator.pop(context, newMovie);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Adicionar Filme'),
+        title: Text('Add Movie'),
         backgroundColor: Colors.green,
       ),
       body: Padding(
@@ -59,20 +59,20 @@ class _TelaAdicionarState extends State<TelaAdicionar> {
         child: Column(
           children: [
             TextField(
-              controller: tituloController,
+              controller: titleController,
               decoration: InputDecoration(labelText: 'Name'),
             ),
             TextField(
-              controller: anoController,
+              controller: yearController,
               decoration: InputDecoration(labelText: 'Year'),
               keyboardType: TextInputType.number,
             ),
             TextField(
-              controller: diretorController,
+              controller: directorController,
               decoration: InputDecoration(labelText: 'Diretor'),
             ),
             SizedBox(height: 20),
-            ElevatedButton(onPressed: adicionarFilme, child: Text('Add Movie')),
+            ElevatedButton(onPressed: AddMovie, child: Text('Add Movie')),
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () => Navigator.pop(context),

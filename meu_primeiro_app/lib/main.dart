@@ -1,40 +1,40 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart'; // <--- ADICIONE ESTA LINHA
-import 'package:meu_primeiro_app/movie_cubit.dart'; // <--- ADICIONE ESTA LINHA
-import 'package:meu_primeiro_app/TelaListar.dart';
-import 'package:meu_primeiro_app/TelaRemover.dart';
-import 'package:meu_primeiro_app/TelaAdicionar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:meu_primeiro_app/movie_cubit.dart'; 
+import 'package:meu_primeiro_app/list_movies_view.dart';
+import 'package:meu_primeiro_app/remove_movie_view.dart';
+import 'package:meu_primeiro_app/add_movie_view.dart';
 
 void main() {
-  runApp(MeuApp());
+  runApp(MyApp()); // Myapp
 }
 
 // MeuApp = classe que herda as características de um StatelessWidget
-class MeuApp extends StatelessWidget {
-  const MeuApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Envolvemos o MaterialApp com o BlocProvider.
-    // Isso "cria" o seu MovieCubit uma única vez e o deixa disponível para todas as telas filhas.
+    // MaterialApp x BlocProvider.
+    // Creates the MovieCubit once and provides it to all child widgets.
     return BlocProvider(
       create: (context) => MovieCubit(),
       child: MaterialApp(
-        title: 'Felipe Davila Mendes - Movie Center', // Adicionei um título também :)
-        home: MinhaPrimeiraTela(),
+        title: 'Felipe Davila Mendes - Movie Center',
+        home: MyFirstScreen(),
       ),
     );
   }
 }
 
-class MinhaPrimeiraTela extends StatefulWidget {
-  const MinhaPrimeiraTela({super.key});
+class MyFirstScreen extends StatefulWidget {
+  const MyFirstScreen({super.key});
 
   @override
-  State<MinhaPrimeiraTela> createState() => _MinhaPrimeiraTelaState();
+  State<MyFirstScreen> createState() => _MyFirstScreenState();
 }
 
-class _MinhaPrimeiraTelaState extends State<MinhaPrimeiraTela> {
+class _MyFirstScreenState extends State<MyFirstScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,7 +42,7 @@ class _MinhaPrimeiraTelaState extends State<MinhaPrimeiraTela> {
         title: Text('Felipe Davila Mendes - Movie Center'),
 
         actions: [],
-        backgroundColor: Colors.green, // Cor de fundo da barra
+        backgroundColor: Colors.green, // Bar Color
       ),
 
       body: Center(
@@ -51,10 +51,11 @@ class _MinhaPrimeiraTelaState extends State<MinhaPrimeiraTela> {
           children: [
             ElevatedButton(
               onPressed: () {
-                // Apenas navegar, não precisamos mais esperar o resultado
+                // Just navigate to AddMovieView
+                // No need to pass the movie list anymore!
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => TelaAdicionar()),
+                  MaterialPageRoute(builder: (context) => AddMovieView()),
                 );
               },
               child: Text('Add Movie'),
@@ -62,10 +63,10 @@ class _MinhaPrimeiraTelaState extends State<MinhaPrimeiraTela> {
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {
-                // Não se passa mais a lista de filmes!
+                // It doesn't pass the movie list anymore!
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => TelaListar()),
+                  MaterialPageRoute(builder: (context) => ListMoviesView()),
                 );
               },
               child: Text('List Movies'),
@@ -73,10 +74,10 @@ class _MinhaPrimeiraTelaState extends State<MinhaPrimeiraTela> {
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {
-                // Não se passa mais a lista de filmes!
+                // It doesn't pass the movie list anymore!
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => TelaRemover()),
+                  MaterialPageRoute(builder: (context) => RemoveMovieView()),
                 );
               },
               child: Text('Remove Movie'),

@@ -1,40 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:meu_primeiro_app/movie_cubit.dart';
 import 'package:meu_primeiro_app/movie_state.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'movie_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder;
 
-class TelaRemover extends StatelessWidget {
-  const TelaRemover({super.key});
+class ListMoviesView extends StatelessWidget {
+  const ListMoviesView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Remover Filme'), backgroundColor: Colors.red),
+      appBar: AppBar(title: Text('Film List'), backgroundColor: Colors.blue),
       body: BlocBuilder<MovieCubit, MovieState>(
         builder: (context, state) {
-          final filmes = state.movies;
+          // 'state.movies' will always have the current list of movies
+          final movies = state.movies;
 
           return Column(
             children: [
               Expanded(
                 child: ListView.builder(
-                  itemCount: filmes.length,
+                  itemCount: movies.length,
                   itemBuilder: (context, index) {
-                    final filme = filmes[index];
+                    final movie = movies[index];
                     return Card(
                       margin: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                       child: ListTile(
-                        title: Text(filme.titulo),
+                        title: Text(movie.title),
                         subtitle: Text(
-                          'Ano: ${filme.ano}\nDiretor: ${filme.diretor}',
-                        ),
-                        trailing: IconButton(
-                          icon: Icon(Icons.delete, color: Colors.red),
-                          onPressed: () {
-                            // Não se usa mais setState. Cubit remove.
-                            context.read<MovieCubit>().removeMovie(filme);
-                            ;
-                          },
+                          'Year: ${movie.year}\nDiretor: ${movie.director}',
                         ),
                       ),
                     );

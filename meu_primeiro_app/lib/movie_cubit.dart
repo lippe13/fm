@@ -1,27 +1,27 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'movie_state.dart';
-import 'Filme.dart';
+import 'movie.dart';
 
 class MovieCubit extends Cubit<MovieState> {
-  // O estado inicial já começa com os filmes inicais
+  // Initial state with some movies
   MovieCubit() : super(MovieState(movies: [
-    Filme(titulo: 'The Conjuring 4', ano: 2025, diretor: 'James Wan'),
-    Filme(titulo: 'Avengers: End Game', ano: 2019, diretor: 'Russo Brothers'),
-    Filme(titulo: 'Interstellar', ano: 2014, diretor: 'Christopher Nolan'),
+    Movie(title: 'The Conjuring 4', year: 2025, director: 'James Wan'),
+    Movie(title: 'Avengers: End Game', year: 2019, director: 'Russo Brothers'),
+    Movie(title: 'Interstellar', year: 2014, director: 'Christopher Nolan'),
   ]));
 
-  // Função para adicionar um filme
-  void addMovie(Filme novoFilme) {
-    // Cria uma NOVA lista baseada na lista atual
-    final updatedList = List<Filme>.from(state.movies)..add(novoFilme);
+  // Function to add a new movie
+  void addMovie(Movie newMovie) {
+    // Create a new list based on the current state
+    final updatedList = List<Movie>.from(state.movies)..add(newMovie);
     
-    // Emite um NOVO estado com a lista atualizada
+    // Emit a new state with the updated list
     emit(MovieState(movies: updatedList));
   }
 
-  // Função para remover um filme
-  void removeMovie(Filme filmeParaRemover) {
-    final updatedList = List<Filme>.from(state.movies)..remove(filmeParaRemover);
+  // Function to remove a movie
+  void removeMovie(Movie movieToRemove) {
+    final updatedList = List<Movie>.from(state.movies)..remove(movieToRemove);
 
     emit(MovieState(movies: updatedList));
   }

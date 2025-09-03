@@ -1,11 +1,11 @@
-import 'Filme.dart';
+import 'movie.dart';
 import 'package:equatable/equatable.dart';
 
 class MovieState extends Equatable {
-  // Sempre terá uma lista de filmes.
-  final List<Filme> movies;
+  // There will always be a List.
+  final List<Movie> movies;
 
-  // A lista pode ser vazia.
+  // The list can be empty by default
   const MovieState({this.movies = const []});
 
   @override
