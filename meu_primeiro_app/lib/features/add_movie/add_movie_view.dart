@@ -2,36 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../main_screen/movie_cubit.dart';
 
-class AddMovieView extends StatefulWidget {
-  const AddMovieView({super.key});
+class AddMovieView extends StatelessWidget {
+  AddMovieView({super.key});
 
-  @override
-  State<AddMovieView> createState() => _AddMovieState();
-}
-
-class _AddMovieState extends State<AddMovieView> {
-  // Controllers to capture user input
   final TextEditingController titleController = TextEditingController();
   final TextEditingController yearController = TextEditingController();
   final TextEditingController directorController = TextEditingController();
-
-  // Button Function to add a movie
-  void onAddButtonPressed() {
-    final titulo = titleController.text;
-    final ano = int.tryParse(yearController.text);
-    final diretor = directorController.text;
-
-    // Validation
-    if (titulo.isEmpty || ano == null || diretor.isEmpty) {
-      return;
-    }
-
-    // Call Cubit to add the movie
-    context.read<MovieCubit>().addMovie(titulo, ano, diretor);
-
-    // Close the screen
-    Navigator.pop(context);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +31,38 @@ class _AddMovieState extends State<AddMovieView> {
               decoration: InputDecoration(labelText: 'Diretor'),
             ),
             SizedBox(height: 20),
-            ElevatedButton(onPressed: onAddButtonPressed, child: Text('Add Movie')),
+            ElevatedButton(
+              onPressed: () {
+                final title = titleController.text;
+                final year = yearController.text;
+                final director = directorController.text;
+
+                final success = context.read<MovieCubit>().onAddMoviePressed(
+                  title,
+                  year as int,
+                  director,
+                );
+
+                if (success) {
+                  Navigator.pop(context);
+                } else {
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text('Error'),
+                      content: Text('Every field must be filled correctly!'),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text('OK'),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+              },
+              child: Text('Add Movie'),
+            ),
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () => Navigator.pop(context),

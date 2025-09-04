@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'app/app.dart'; // Importa o novo arquivo app.dart
+import 'app/app.dart';
 
 void main() {
   runApp(const MyApp());
