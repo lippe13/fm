@@ -34,12 +34,14 @@ class AddMovieView extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 final title = titleController.text;
-                final year = yearController.text;
+                final year = int.tryParse(
+                  yearController.text,
+                );
                 final director = directorController.text;
 
                 final success = context.read<MovieCubit>().onAddMoviePressed(
                   title,
-                  year as int,
+                  year!, // cant be null!
                   director,
                 );
 
