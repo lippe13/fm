@@ -68,7 +68,7 @@ class ListMoviesView extends StatelessWidget {
                                   padding: const EdgeInsets.all(16.0),
                                   child: SingleChildScrollView(
                                     child: SizedBox(
-                                      height: 250, // Altura fixa para o modal
+                                      height: 300, // High
                                       child: Column(
                                         children: [
                                           TextField(
