@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bloc/bloc.dart';
-import 'movie_state.dart';
-import '../movie.dart';
+import 'movie_list_state.dart';
+import '../../../../movie.dart';
 
 class MovieCubit extends Cubit<MovieState> {
   // Initial state with some movies
@@ -31,7 +31,7 @@ class MovieCubit extends Cubit<MovieState> {
     emit(state.copyWith(movies: updatedList));
   }
 
-// Onpressd function to add a new movie with validation
+  // Onpressd function to add a new movie with validation
   bool onAddMoviePressed(String title, int year, String director) {
     final ano = int.tryParse(year.toString());
     if (title.isEmpty || ano == null || director.isEmpty) {
