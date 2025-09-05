@@ -1,14 +1,8 @@
-
-
-
-
-// MeuApp = classe que herda as características de um StatelessWidget
+// THIS IS THE MAIN SCREEN OF THE APPLICATION!!
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:meu_primeiro_app/features/add_movie/add_movie_view.dart';
-import 'package:meu_primeiro_app/features/list_movies/list_movies_view.dart';
-import 'package:meu_primeiro_app/features/remove_movie/remove_movie_view.dart';
-import '../features/main_screen/movie_cubit.dart';
+import 'package:meu_primeiro_app/movies/features/presentation/views/movie_list/movie_list_view.dart';
+import '../movies/features/presentation/views/movie_list/movie_list_cubit.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -45,46 +39,7 @@ class _MyFirstScreenState extends State<MyFirstScreen> {
         backgroundColor: Colors.green, // Bar Color
       ),
 
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                // Just navigate to AddMovieView
-                // No need to pass the movie list anymore!
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => AddMovieView()),
-                );
-              },
-              child: Text('Add Movie'),
-            ),
-            SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                // It doesn't pass the movie list anymore!
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => ListMoviesView()),
-                );
-              },
-              child: Text('List Movies'),
-            ),
-            SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                // It doesn't pass the movie list anymore!
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => RemoveMovieView()),
-                );
-              },
-              child: Text('Remove Movie'),
-            ),
-          ],
-        ),
-      ),
+      body: ListMoviesView(), // BODY OF THE APP
     );
   }
 }
