@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:meu_primeiro_app/movies/movie.dart';
+import 'package:meu_primeiro_app/features/movies/movie.dart';
 
 class MovieDetailView extends StatelessWidget {
   final Movie movie;

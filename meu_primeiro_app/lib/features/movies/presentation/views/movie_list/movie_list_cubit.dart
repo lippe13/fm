@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bloc/bloc.dart';
+import 'package:meu_primeiro_app/features/movies/movie.dart';
 import 'movie_list_state.dart';
-import '../../../../movie.dart';
 
 class MovieCubit extends Cubit<MovieState> {
   // Initial state with some movies

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:meu_primeiro_app/movies/features/presentation/views/movie_detail/movie_detail_view.dart';
-import 'package:meu_primeiro_app/movies/features/presentation/views/movie_list/movie_list_state.dart';
+import 'package:meu_primeiro_app/features/movies/presentation/views/movie_detail/movie_detail_view.dart';
+import 'package:meu_primeiro_app/features/movies/presentation/views/movie_list/movie_list_state.dart';
 import 'movie_list_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

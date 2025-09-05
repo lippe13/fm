@@ -1,5 +1,5 @@
-import '../../../../movie.dart';
 import 'package:equatable/equatable.dart';
+import 'package:meu_primeiro_app/features/movies/movie.dart';
 
 class MovieState extends Equatable {
   // There will always be a List.

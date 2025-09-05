@@ -1,8 +1,9 @@
 // THIS IS THE MAIN SCREEN OF THE APPLICATION!!
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:meu_primeiro_app/movies/features/presentation/views/movie_list/movie_list_view.dart';
-import '../movies/features/presentation/views/movie_list/movie_list_cubit.dart';
+import 'package:meu_primeiro_app/features/movies/presentation/views/movie_list/movie_list_cubit.dart';
+import 'package:meu_primeiro_app/features/movies/presentation/views/movie_list/movie_list_view.dart';
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
