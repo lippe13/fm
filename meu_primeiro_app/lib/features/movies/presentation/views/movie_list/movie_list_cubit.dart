@@ -7,11 +7,11 @@ import 'movie_list_state.dart';
 
 class MovieCubit extends Cubit<MovieState> {
   // Create instances of the use cases
-  final AddMovieUsecase addMovieUsecase = AddMovieUsecase();
-  final DeleteMovieUsecase deleteMovieUsecase = DeleteMovieUsecase();
+  final AddMovieUsecase addMovieUsecase;
+  final DeleteMovieUsecase deleteMovieUsecase;
 
   // Initial state with some example movies
-  MovieCubit()
+  MovieCubit({required this.addMovieUsecase, required this.deleteMovieUsecase})
     : super(
         MovieState(
           movies: [

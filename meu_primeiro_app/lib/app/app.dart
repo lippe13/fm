@@ -1,6 +1,7 @@
 // THIS IS THE MAIN SCREEN OF THE APPLICATION!!
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:meu_primeiro_app/di/injection.dart';
 import 'package:meu_primeiro_app/features/movies/presentation/views/movie_list/movie_list_cubit.dart';
 import 'package:meu_primeiro_app/features/movies/presentation/views/movie_list/movie_list_view.dart';
 
@@ -13,7 +14,7 @@ class MyApp extends StatelessWidget {
     // MaterialApp x BlocProvider.
     // Creates the MovieCubit once and provides it to all child widgets.
     return BlocProvider(
-      create: (context) => MovieCubit(),
+      create: (context) => sl<MovieCubit>(),
       child: MaterialApp(
         title: 'Felipe Davila Mendes - Movie Center',
         home: MyFirstScreen(),
