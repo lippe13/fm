@@ -5,18 +5,21 @@ import 'package:meu_primeiro_app/features/movies/domain/usecases/add_movie_useca
 void main() {
   // "group" organizes related tests together
   group('AddMovieUsecase', () {
-
     // "test" defines a single test case
     test('should add a movie to the list and return the updated list', () {
-      
       // 1. Prepare
 
       final addMovieUsecase = AddMovieUsecase();
       final initialMovies = [
-        Movie(title: 'Movie 1', year: 2020, director: 'Director A'),
-        Movie(title: 'Movie 2', year: 2021, director: 'Director B'),
+        Movie(id: 1, title: 'Movie 1', year: 2020, director: 'Director A'),
+        Movie(id: 2, title: 'Movie 2', year: 2021, director: 'Director B'),
       ];
-      final newMovie = Movie(title: 'Movie 3', year: 2022, director: 'Director C');
+      final newMovie = Movie(
+        id: 3,
+        title: 'Movie 3',
+        year: 2022,
+        director: 'Director C',
+      );
 
       // 2. Act
 
@@ -28,9 +31,9 @@ void main() {
       // 3. Verify
 
       // Verify if the new list has 3 movies now
-      expect(result.length, 3); 
+      expect(result.length, 3);
       // Verifiy if the new movie is in the list
-      expect(result.contains(newMovie), isTrue); 
+      expect(result.contains(newMovie), isTrue);
     });
   });
 }

@@ -1,14 +1,15 @@
+// CÓDIGO CORRIGIDO
 import 'package:equatable/equatable.dart';
 
 class Movie extends Equatable {
-  final int id = DateTime.now().millisecondsSinceEpoch; // Unique ID
+  final int id; // Apenas declara o campo
   final String title;
   final int year;
   final String director;
 
-  Movie({required this.title, required this.year, required this.director});
+  // O construtor agora exige o ID
+  const Movie({required this.id, required this.title, required this.year, required this.director});
 
   @override
-  // Equatable uses this to compare values and not memory references.
   List<Object?> get props => [id, title, year, director];
 }

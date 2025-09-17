@@ -9,12 +9,13 @@ void main() {
 
       final deleteMovieUsecase = DeleteMovieUsecase();
       final movieToDelete = Movie(
+        id: 4,
         title: 'Movie 2',
         year: 2021,
         director: 'Director B',
       );
       final initialMovies = [
-        Movie(title: 'Movie 1', year: 2020, director: 'Director A'),
+        Movie(id: 5, title: 'Movie 1', year: 2020, director: 'Director A'),
         movieToDelete, // Movie to be deleted
       ];
 

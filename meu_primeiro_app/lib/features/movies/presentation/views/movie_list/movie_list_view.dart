@@ -95,9 +95,7 @@ class ListMoviesView extends StatelessWidget {
                                             onPressed: () {
                                               final title =
                                                   titleController.text;
-                                              final yearStr = int.tryParse(
-                                                yearController.text,
-                                              );
+                                              final year = yearController.text;
                                               final director =
                                                   directorController.text;
 
@@ -105,7 +103,7 @@ class ListMoviesView extends StatelessWidget {
                                                   .read<MovieCubit>()
                                                   .onAddMoviePressed(
                                                     title,
-                                                    yearStr as String, // cant be null!
+                                                    year, // cant be null!
                                                     director,
                                                   );
 
