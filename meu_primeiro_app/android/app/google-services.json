@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "974206167908",
+    "project_id": "fluttermovies-41112",
+    "storage_bucket": "fluttermovies-41112.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:974206167908:android:1a3d3e8c5b3a1c755ee871",
+        "android_client_info": {
+          "package_name": "com.example.meu_primeiro_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLpHnlbU2GhFc9NXyeNlFilcd-msoiuRY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
