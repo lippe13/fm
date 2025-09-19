@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bloc/bloc.dart';
 import 'package:meu_primeiro_app/features/movies/domain/entities/movie.dart';
+import 'package:meu_primeiro_app/features/movies/domain/repositories/movie_repository.dart';
 import 'package:meu_primeiro_app/features/movies/domain/usecases/add_movie_usecase.dart';
 import 'package:meu_primeiro_app/features/movies/domain/usecases/delete_movie_usecase.dart';
 import 'movie_list_state.dart';
@@ -9,33 +10,19 @@ class MovieCubit extends Cubit<MovieState> {
   // Create instances of the use cases
   final AddMovieUsecase addMovieUsecase;
   final DeleteMovieUsecase deleteMovieUsecase;
+  final MovieRepository movieRepository;
 
   // Initial state with some example movies
-  MovieCubit({required this.addMovieUsecase, required this.deleteMovieUsecase})
-    : super(
-        MovieState(
-          movies: [
-            Movie(
-              id: 1,
-              title: 'The Conjuring 4',
-              year: 2025,
-              director: 'James Wan',
-            ),
-            Movie(
-              id: 2,
-              title: 'Avengers: End Game',
-              year: 2019,
-              director: 'Russo Brothers',
-            ),
-            Movie(
-              id: 3,
-              title: 'Interstellar',
-              year: 2014,
-              director: 'Christopher Nolan',
-            ),
-          ],
-        ),
-      );
+  MovieCubit({
+    required this.addMovieUsecase,
+    required this.deleteMovieUsecase,
+    required this.movieRepository,
+  }) : super(MovieState());
+
+  onInit() async {
+     final movies = await movieRepository.getMovies();
+      emit(state.copyWith(movies: movies));
+  }
 
   // Function to add a new movie
   void addMovie(String title, int year, String director) {
@@ -54,6 +41,7 @@ class MovieCubit extends Cubit<MovieState> {
       newMovie: newMovie,
     );
 
+    movieRepository.addMovie(newMovie);
     emit(state.copyWith(movies: updatedList));
   }
 

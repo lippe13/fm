@@ -13,14 +13,6 @@ final sl = GetIt.instance; // sl = service locator
 
 Future<void> init() async {
   
-  // ### CUBIT ###
-  // Use registerFactory so that a new instance is created each time it's requested
-  sl.registerFactory(
-    () => MovieCubit(
-      addMovieUsecase: sl(), // Asks GetIt for an instance of AddMovieUsecase
-      deleteMovieUsecase: sl(), // Asks GetIt for an instance of DeleteMovieUsecase
-    ),
-  );
 
   // Use Cases
   sl.registerLazySingleton(() => AddMovieUsecase(movieRepository: sl()));

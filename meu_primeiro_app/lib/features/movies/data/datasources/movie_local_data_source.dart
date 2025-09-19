@@ -3,8 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/movie_model.dart';
 
 abstract class MovieLocalDataSource {
-  Future<List<MovieModel>> getLastMovies();
-  Future<void> cacheMovies(List<MovieModel> movies);
+  Future<List<MovieModel>> getMovies();
+  Future<void> addMovie(MovieModel movie);
 }
 
 const CACHED_MOVIES = 'CACHED_MOVIES';
@@ -15,7 +15,7 @@ class MovieLocalDataSourceImpl implements MovieLocalDataSource {
   MovieLocalDataSourceImpl({required this.sharedPreferences});
 
   @override
-  Future<List<MovieModel>> getLastMovies() {
+  Future<List<MovieModel>> getMovies() {
     final jsonString = sharedPreferences.getString(CACHED_MOVIES);
     if (jsonString != null) {
       final List<dynamic> jsonList = jsonDecode(jsonString);
@@ -27,10 +27,10 @@ class MovieLocalDataSourceImpl implements MovieLocalDataSource {
   }
 
   @override
-  Future<void> cacheMovies(List<MovieModel> movies) {
-    final List<Map<String, dynamic>> jsonList = movies
-        .map((movie) => movie.toJson())
-        .toList();
-    return sharedPreferences.setString(CACHED_MOVIES, jsonEncode(jsonList));
+  Future<void> addMovie(MovieModel movie) async {
+    final lastMovies =await getMovies();
+    final List<Map<String, dynamic>> jsonList = lastMovies.map((movie) => movie.toJson()).toList();
+    jsonList.add(movie.toJson());
+    await sharedPreferences.setString(CACHED_MOVIES, jsonEncode(jsonList));
   }
 }

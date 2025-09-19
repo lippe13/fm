@@ -4,9 +4,21 @@ import 'package:meu_primeiro_app/features/movies/presentation/views/movie_list/m
 import 'movie_list_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ListMoviesView extends StatelessWidget {
+class ListMoviesView extends StatefulWidget {
   const ListMoviesView({super.key});
 
+  @override
+  State<ListMoviesView> createState() => _ListMoviesViewState();
+}
+
+class _ListMoviesViewState extends State<ListMoviesView> {
+           final TextEditingController titleController =
+                                    TextEditingController();
+                                final TextEditingController yearController =
+                                    TextEditingController();
+                                final TextEditingController directorController =
+                                    TextEditingController();
+                                //Formulário para adicionar filme
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -57,13 +69,7 @@ class ListMoviesView extends StatelessWidget {
                               isScrollControlled:
                                   true, // Permit scrolling if needed
                               builder: (context) {
-                                final TextEditingController titleController =
-                                    TextEditingController();
-                                final TextEditingController yearController =
-                                    TextEditingController();
-                                final TextEditingController directorController =
-                                    TextEditingController();
-                                //Formulário para adicionar filme
+                       
                                 return Padding(
                                   padding: const EdgeInsets.all(16.0),
                                   child: SingleChildScrollView(

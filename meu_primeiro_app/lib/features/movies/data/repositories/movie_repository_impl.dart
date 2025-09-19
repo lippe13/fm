@@ -1,4 +1,3 @@
-
 import 'package:meu_primeiro_app/features/movies/data/datasources/movie_local_data_source.dart';
 import 'package:meu_primeiro_app/features/movies/data/datasources/movie_remote_data_source.dart';
 import 'package:meu_primeiro_app/features/movies/data/models/movie_model.dart';
@@ -17,14 +16,10 @@ class MovieRepositoryImpl implements MovieRepository {
   @override
   Future<List<Movie>> getMovies() async {
     try {
-      // 1. Tries to get the list from the remote data source (Firestore)
-      final remoteMovies = await remoteDataSource.getMovies();
-      // 2. IF SUCCESSFUL, saves the list locally and returns it
-      await localDataSource.cacheMovies(remoteMovies);
-      return remoteMovies;
+      final localMovies = await localDataSource.getMovies();
+      return localMovies;
     } catch (e) {
-      // 3. If there's an error (e.g., no internet), gets the last cached list
-      return await localDataSource.getLastMovies();
+      return [];
     }
   }
 
@@ -38,13 +33,16 @@ class MovieRepositoryImpl implements MovieRepository {
       id: movie.id,
     );
 
-    // passes the translated object
-    await remoteDataSource.addMovie(movieModel);
+    try {
+      // passes the translated object
+      await localDataSource.addMovie(movieModel);
+    } catch (e) {
+      print('error when adding movie to local database: $e');
+    }
   }
 
   @override
   Future<void> deleteMovie(Movie movie) async {
-
     final movieModel = MovieModel(
       title: movie.title,
       year: movie.year,
