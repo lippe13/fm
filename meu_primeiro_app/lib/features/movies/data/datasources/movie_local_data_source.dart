@@ -7,7 +7,7 @@ abstract class MovieLocalDataSource {
   Future<void> cacheMovies(List<MovieModel> movies);
 }
 
-const CACHED_MOVIES = 'CACHED_MOVIES';
+const cachedMovies = 'CACHED_MOVIES';
 
 class MovieLocalDataSourceImpl implements MovieLocalDataSource {
   final SharedPreferences sharedPreferences;
@@ -16,7 +16,7 @@ class MovieLocalDataSourceImpl implements MovieLocalDataSource {
 
   @override
   Future<List<MovieModel>> getLastMovies() {
-    final jsonString = sharedPreferences.getString(CACHED_MOVIES);
+    final jsonString = sharedPreferences.getString(cachedMovies);
     if (jsonString != null) {
       final List<dynamic> jsonList = jsonDecode(jsonString);
       final movies = jsonList.map((json) => MovieModel.fromJson(json)).toList();
@@ -31,6 +31,6 @@ class MovieLocalDataSourceImpl implements MovieLocalDataSource {
     final List<Map<String, dynamic>> jsonList = movies
         .map((movie) => movie.toJson())
         .toList();
-    return sharedPreferences.setString(CACHED_MOVIES, jsonEncode(jsonList));
+    return sharedPreferences.setString(cachedMovies, jsonEncode(jsonList));
   }
 }

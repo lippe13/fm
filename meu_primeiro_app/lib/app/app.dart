@@ -5,14 +5,17 @@ import 'package:meu_primeiro_app/di/injection.dart';
 import 'package:meu_primeiro_app/features/movies/presentation/views/movie_list/movie_list_cubit.dart';
 import 'package:meu_primeiro_app/features/movies/presentation/views/movie_list/movie_list_view.dart';
 
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => sl<MovieCubit>(), // PROVIDE THE CUBIT TO THE WIDGET TREE
+      create: (context) {
+        final cubit = sl<MovieCubit>();
+        cubit.onInit();
+        return cubit;
+      },
       child: MaterialApp(
         title: 'Felipe Davila Mendes - Movie Center',
         home: MyFirstScreen(),

@@ -1,20 +1,31 @@
 import 'package:equatable/equatable.dart';
 import 'package:meu_primeiro_app/features/movies/domain/entities/movie.dart';
 
-class MovieState extends Equatable {
-  // There will always be a List.
-  final List<Movie> movies;
+enum MovieStatus { initial, loading, loaded, error }
 
-  // The list can be empty by default
-  const MovieState({this.movies = const []});
+class MovieState extends Equatable {
+  final List<Movie> movies;
+  final MovieStatus status;
+  final String? errorMessage;
+
+  const MovieState({
+    this.movies = const [],
+    this.status = MovieStatus.initial,
+    this.errorMessage,
+  });
 
   @override
-  List<Object> get props => [movies];
+  List<Object?> get props => [movies, status, errorMessage];
 
   MovieState copyWith({
-    List<Movie>?
-    movies, // Uses the movie list --> Copy the original to run away from bugs
+    List<Movie>? movies,
+    MovieStatus? status,
+    String? errorMessage,
   }) {
-    return MovieState(movies: movies ?? this.movies);
+    return MovieState(
+      movies: movies ?? this.movies,
+      status: status ?? this.status,
+      errorMessage: errorMessage ?? this.errorMessage,
+    );
   }
 }

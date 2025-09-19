@@ -14,18 +14,30 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
 
   @override
   Future<List<MovieModel>> getMovies() async {
+    print("--- DEBUG: Buscando filmes do Firestore..."); // Debug console tests
     final snapshot = await firestore.collection('movies').get();
-    return snapshot.docs.map((doc) => MovieModel.fromJson(doc.data())).toList();
+    print("--- DEBUG: Documentos encontrados: ${snapshot.docs.length}"); // Debug console tests
+
+    final movies = snapshot.docs.map((doc) {
+      print("--- DEBUG: Documento ID: ${doc.id}, Dados: ${doc.data()}"); // Debug console tests
+      return MovieModel.fromJson(doc.data());
+    }).toList();
+
+    print("--- DEBUG: Filmes convertidos: ${movies.length}"); // Debug console tests
+    return movies;
   }
 
   @override
   Future<void> addMovie(MovieModel movie) async {
-    // Uses a title as document ID for simplicity
-    await firestore.collection('movies').doc(movie.title).set(movie.toJson());
+    // Uses the movie ID as document ID for uniqueness
+    await firestore
+        .collection('movies')
+        .doc(movie.id.toString())
+        .set(movie.toJson());
   }
 
   @override
   Future<void> deleteMovie(MovieModel movie) async {
-    await firestore.collection('movies').doc(movie.title).delete();
+    await firestore.collection('movies').doc(movie.id.toString()).delete();
   }
 }

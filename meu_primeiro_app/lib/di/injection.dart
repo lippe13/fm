@@ -19,6 +19,7 @@ Future<void> init() async {
     () => MovieCubit(
       addMovieUsecase: sl(), // Asks GetIt for an instance of AddMovieUsecase
       deleteMovieUsecase: sl(), // Asks GetIt for an instance of DeleteMovieUsecase
+      movieRepository: sl(), // Asks GetIt for an instance of MovieRepository
     ),
   );
 
