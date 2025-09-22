@@ -22,7 +22,9 @@ class ListMoviesView extends StatelessWidget {
               // Test button to manually trigger onInit
               ElevatedButton(
                 onPressed: () {
-                  print("--- DEBUG: Botão de teste pressionado"); // Debug console tests
+                  print(
+                    "--- DEBUG: Botão de teste pressionado",
+                  ); // Debug console tests
                   context.read<MovieCubit>().onInit();
                 },
                 child: Text("Recarregar Filmes"),
@@ -92,88 +94,7 @@ class ListMoviesView extends StatelessWidget {
                 showModalBottomSheet(
                   context: context,
                   isScrollControlled: true,
-                  builder: (context) {
-                    final TextEditingController titleController =
-                        TextEditingController();
-                    final TextEditingController yearController =
-                        TextEditingController();
-                    final TextEditingController directorController =
-                        TextEditingController();
-
-                    return Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: SingleChildScrollView(
-                        child: SizedBox(
-                          height: 300,
-                          child: Column(
-                            children: [
-                              TextField(
-                                controller: titleController,
-                                decoration: InputDecoration(labelText: 'Name'),
-                              ),
-                              TextField(
-                                controller: yearController,
-                                decoration: InputDecoration(labelText: 'Year'),
-                                keyboardType: TextInputType.number,
-                              ),
-                              TextField(
-                                controller: directorController,
-                                decoration: InputDecoration(
-                                  labelText: 'Diretor',
-                                ),
-                              ),
-                              SizedBox(height: 20),
-                              ElevatedButton(
-                                onPressed: () {
-                                  print(
-                                    "--- PASSO 1: Botão 'Add Movie' pressionado na Tela.",
-                                  );
-                                  final title = titleController.text;
-                                  final yearText = yearController.text;
-                                  final director = directorController.text;
-                                  final year = int.tryParse(yearText);
-
-                                  if (title.isNotEmpty &&
-                                      year != null &&
-                                      director.isNotEmpty) {
-                                    context.read<MovieCubit>().addMovie(
-                                      title,
-                                      year,
-                                      director,
-                                    );
-                                    Navigator.pop(context);
-                                  } else {
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) => AlertDialog(
-                                        title: Text('Error'),
-                                        content: Text(
-                                          'Every field must be filled correctly!',
-                                        ),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () =>
-                                                Navigator.pop(context),
-                                            child: Text('OK'),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  }
-                                },
-                                child: Text('Add Movie'),
-                              ),
-                              SizedBox(height: 10),
-                              ElevatedButton(
-                                onPressed: () => Navigator.pop(context),
-                                child: Text('Cancel'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  builder: (context) => AddMovieModal(),
                 );
               },
               child: Icon(Icons.add),
@@ -181,6 +102,97 @@ class ListMoviesView extends StatelessWidget {
           );
         }
       },
+    );
+  }
+}
+
+class AddMovieModal extends StatefulWidget {
+  @override
+  _AddMovieModalState createState() => _AddMovieModalState();
+}
+
+class _AddMovieModalState extends State<AddMovieModal> {
+  late TextEditingController titleController;
+  late TextEditingController yearController;
+  late TextEditingController directorController;
+
+  @override
+  void initState() {
+    super.initState();
+    titleController = TextEditingController();
+    yearController = TextEditingController();
+    directorController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    titleController.dispose();
+    yearController.dispose();
+    directorController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: SingleChildScrollView(
+        child: SizedBox(
+          height: 300,
+          child: Column(
+            children: [
+              TextField(
+                controller: titleController,
+                decoration: InputDecoration(labelText: 'Name'),
+              ),
+              TextField(
+                controller: yearController,
+                decoration: InputDecoration(labelText: 'Year'),
+                keyboardType: TextInputType.number,
+              ),
+              TextField(
+                controller: directorController,
+                decoration: InputDecoration(labelText: 'Diretor'),
+              ),
+              SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () {
+                  print("--- PASSO 1: Botão 'Add Movie' pressionado na Tela.");
+                  final title = titleController.text;
+                  final yearText = yearController.text;
+                  final director = directorController.text;
+                  final year = int.tryParse(yearText);
+
+                  if (title.isNotEmpty && year != null && director.isNotEmpty) {
+                    context.read<MovieCubit>().addMovie(title, year, director);
+                    Navigator.pop(context);
+                  } else {
+                    showDialog(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: Text('Error'),
+                        content: Text('Every field must be filled correctly!'),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: Text('OK'),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                },
+                child: Text('Add Movie'),
+              ),
+              SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text('Cancel'),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
