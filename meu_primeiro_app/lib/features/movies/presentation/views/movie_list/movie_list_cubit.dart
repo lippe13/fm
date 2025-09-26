@@ -58,7 +58,7 @@ class MovieCubit extends Cubit<MovieState> {
       );
 
       // Add to the repository
-      await movieRepository.addMovie(newMovie);
+      await addMovieUsecase.call(newMovie: newMovie);
       print(
         "--- PASSO 3: Filme salvo no repositório. Chamando onInit para recarregar...", // Debug console tests
       );
@@ -77,7 +77,7 @@ class MovieCubit extends Cubit<MovieState> {
   Future<void> removeMovie(Movie movie) async {
     try {
       // 1. Delega a tarefa de remover para o repositório
-      await movieRepository.deleteMovie(movie);
+      await deleteMovieUsecase.call(movieToDelete: movie);
       // 2. Recarrega a lista para atualizar a UI.
       await onInit();
     } catch (e) {
